@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMIÈRE — Luxury Salon & Spa</title>
+  <meta name="description" content="LUMIÈRE — Where beauty transcends expectation. Premium salon & spa experience in New York." />
+  <meta property="og:title" content="LUMIÈRE Luxury Salon & Spa" />
+  <meta property="og:description" content="Transformative beauty experiences for the discerning individual." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══ CUSTOM CURSOR ═══ -->
+  <div id="cursorDot"></div>
+  <div id="cursorRing"></div>
+
+  <!-- ═══ LOADER ═══ -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">LUMIÈRE</div>
+      <div class="loader-tagline">Salon & Spa</div>
+      <div class="loader-bar-wrap"><div class="loader-bar"><div id="loaderProgress" class="loader-progress"></div></div></div>
+    </div>
+  </div>
+
+  <!-- ═══ PROMO BANNER ═══ -->
+  <div id="promoBanner" class="promo-banner">
+    <div class="promo-banner-inner">
+      <span class="promo-badge">Limited Offer</span>
+      <span class="promo-text">Complimentary Scalp Ritual with every Signature Hair Service</span>
+      <div class="promo-countdown">
+        <div class="cd-unit"><strong id="cd-h">00</strong><small>hrs</small></div>
+        <span class="cd-sep">:</span>
+        <div class="cd-unit"><strong id="cd-m">00</strong><small>min</small></div>
+        <span class="cd-sep">:</span>
+        <div class="cd-unit"><strong id="cd-s">00</strong><small>sec</small></div>
+      </div>
+      <a href="#booking" class="promo-cta">Claim Now</a>
+    </div>
+    <button id="closeBanner" class="close-banner" aria-label="Close">×</button>
+  </div>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav id="navbar" class="navbar">
+    <a href="#hero" class="nav-logo">
+      <span class="logo-main">LUMIÈRE</span>
+      <span class="logo-sub">Salon & Spa</span>
+    </a>
+    <div class="nav-right">
+      <a href="tel:+12345678900" class="nav-phone"><i class="fas fa-phone"></i> +1 (234) 567-890</a>
+      <button id="menuToggle" class="menu-toggle" aria-label="Toggle menu">
+        <span class="mt-line"></span>
+        <span class="mt-line"></span>
+        <span class="mt-line"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══ FULLSCREEN MENU ═══ -->
+  <div id="fullMenu" class="full-menu">
+    <div class="fm-bg"></div>
+    <div class="fm-inner">
+      <nav class="fm-nav">
+        <a href="#hero"       class="fm-link" data-num="01"><span>Home</span></a>
+        <a href="#about"      class="fm-link" data-num="02"><span>About</span></a>
+        <a href="#services"   class="fm-link" data-num="03"><span>Services</span></a>
+        <a href="#estimator"  class="fm-link" data-num="04"><span>Pricing</span></a>
+        <a href="#gallery"    class="fm-link" data-num="05"><span>Gallery</span></a>
+        <a href="#team"       class="fm-link" data-num="06"><span>Our Team</span></a>
+        <a href="#membership" class="fm-link" data-num="07"><span>Membership</span></a>
+        <a href="#booking"    class="fm-link" data-num="08"><span>Book Now</span></a>
+        <a href="#contact"    class="fm-link" data-num="09"><span>Contact</span></a>
+      </nav>
+      <div class="fm-footer">
+        <div class="fm-socials">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+        </div>
+        <p>123 Elegance Ave, Beauty District, NY 10001</p>
+        <p>hello@lumieresalon.com</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SIDE NAV DOTS ═══ -->
+  <div id="sideNav" class="side-nav">
+    <a href="#hero"       class="side-dot active" data-label="Home"       aria-label="Home"></a>
+    <a href="#about"      class="side-dot"         data-label="About"      aria-label="About"></a>
+    <a href="#services"   class="side-dot"         data-label="Services"   aria-label="Services"></a>
+    <a href="#estimator"  class="side-dot"         data-label="Pricing"    aria-label="Pricing"></a>
+    <a href="#gallery"    class="side-dot"         data-label="Gallery"    aria-label="Gallery"></a>
+    <a href="#team"       class="side-dot"         data-label="Team"       aria-label="Team"></a>
+    <a href="#membership" class="side-dot"         data-label="Membership" aria-label="Membership"></a>
+    <a href="#booking"    class="side-dot"         data-label="Book"       aria-label="Book"></a>
+    <a href="#contact"    class="side-dot"         data-label="Contact"    aria-label="Contact"></a>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════ -->
+  <section id="hero" class="hero">
+    <div class="hero-bg">
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-orb orb-3"></div>
+      <div class="hero-grain"></div>
+      <div class="hero-grid-lines"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-eyebrow reveal-fade">
+        <span class="eyebrow-rule"></span>
+        <span>Est. 2015 &nbsp;·&nbsp; New York</span>
+        <span class="eyebrow-rule"></span>
+      </div>
+      <h1 class="hero-title">
+        <span class="ht-line reveal-up" data-delay="50">Where Luxury</span>
+        <span class="ht-line ht-italic reveal-up" data-delay="150">Meets You</span>
+      </h1>
+      <p class="hero-sub reveal-up" data-delay="280">Transformative beauty experiences curated for<br>the most discerning of individuals</p>
+      <div class="hero-ctas reveal-up" data-delay="400">
+        <a href="#booking" class="btn-primary">
+          Book an Experience <i class="fas fa-arrow-right"></i>
+        </a>
+        <a href="#services" class="btn-ghost">Explore Services</a>
+      </div>
+      <div class="hero-status reveal-fade" data-delay="550" id="heroStatus">
+        <span class="hs-dot" id="hsDot"></span>
+        <span id="hsText"></span>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <div class="hsi-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ═══ MARQUEE ═══ -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Hair Artistry</span><span class="msep">◆</span>
+      <span>Couture Coloring</span><span class="msep">◆</span>
+      <span>Luxury Facials</span><span class="msep">◆</span>
+      <span>Nail Artistry</span><span class="msep">◆</span>
+      <span>Bridal Suite</span><span class="msep">◆</span>
+      <span>Hot Stone Massage</span><span class="msep">◆</span>
+      <span>Keratin Rituals</span><span class="msep">◆</span>
+      <span>Scalp Treatments</span><span class="msep">◆</span>
+      <span>Lash & Brow</span><span class="msep">◆</span>
+      <span>VIP Experience</span><span class="msep">◆</span>
+      <span>Hair Artistry</span><span class="msep">◆</span>
+      <span>Couture Coloring</span><span class="msep">◆</span>
+      <span>Luxury Facials</span><span class="msep">◆</span>
+      <span>Nail Artistry</span><span class="msep">◆</span>
+      <span>Bridal Suite</span><span class="msep">◆</span>
+      <span>Hot Stone Massage</span><span class="msep">◆</span>
+      <span>Keratin Rituals</span><span class="msep">◆</span>
+      <span>Scalp Treatments</span><span class="msep">◆</span>
+      <span>Lash & Brow</span><span class="msep">◆</span>
+      <span>VIP Experience</span><span class="msep">◆</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       ABOUT
+  ═══════════════════════════════════════ -->
+  <section id="about" class="about section-pad">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual reveal-up">
+          <div class="av-main">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=700&q=85" alt="LUMIÈRE Salon Interior" loading="lazy" />
+          </div>
+          <div class="av-secondary">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=85" alt="Hair Styling" loading="lazy" />
+          </div>
+          <div class="av-badge">
+            <strong>10</strong>
+            <span>Years of<br>Excellence</span>
+          </div>
+        </div>
+        <div class="about-text">
+          <div class="section-eyebrow reveal-up">About LUMIÈRE</div>
+          <h2 class="section-title reveal-up">Beauty Is Our<br><em>Philosophy</em></h2>
+          <p class="about-lead reveal-up">LUMIÈRE was born from a singular belief: that beauty services should feel less like appointments and more like rituals.</p>
+          <p class="about-body reveal-up">Every detail in our space — from the curated lighting to the artisanal product selection — is designed to create an experience that lingers long after you've left our doors. We don't just style hair; we craft identities.</p>
+          <div class="about-perks reveal-up">
+            <div class="perk-item"><i class="fas fa-leaf"></i><span>100% Organic Products</span></div>
+            <div class="perk-item"><i class="fas fa-award"></i><span>Award-Winning Stylists</span></div>
+            <div class="perk-item"><i class="fas fa-shield-alt"></i><span>Happiness Guarantee</span></div>
+            <div class="perk-item"><i class="fas fa-clock"></i><span>Flexible Scheduling</span></div>
+          </div>
+          <a href="#booking" class="btn-primary reveal-up">Begin Your Journey <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STATS STRIP ═══ -->
+  <div class="stats-strip" id="statsStrip">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <strong class="stat-num" data-target="12000" data-suffix="+">0</strong>
+          <span>Happy Clients</span>
+        </div>
+        <div class="stat-item">
+          <strong class="stat-num" data-target="18" data-suffix="">0</strong>
+          <span>Expert Stylists</span>
+        </div>
+        <div class="stat-item">
+          <strong class="stat-num" data-target="10" data-suffix="">0</strong>
+          <span>Years Excellence</span>
+        </div>
+        <div class="stat-item">
+          <strong class="stat-num" data-target="47" data-suffix="">0</strong>
+          <span>Signature Services</span>
+        </div>
+        <div class="stat-item">
+          <strong class="stat-num" data-target="4" data-suffix="">0</strong>
+          <span>Industry Awards</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SERVICES
+  ═══════════════════════════════════════ -->
+  <section id="services" class="services section-pad">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow reveal-up">What We Offer</div>
+        <h2 class="section-title reveal-up">Curated<br><em>Experiences</em></h2>
+        <p class="section-desc reveal-up">Every service is a journey, not just a treatment</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal-up" data-delay="0">
+          <div class="sc-number">01</div>
+          <div class="sc-icon"><i class="fas fa-cut"></i></div>
+          <h3>Hair Artistry</h3>
+          <p>Precision cuts, couture coloring, and transformative styling by master stylists trained in Paris and Milan.</p>
+          <ul class="sc-list">
+            <li><span>Signature Cut & Style</span><span>from $85</span></li>
+            <li><span>Balayage & Highlights</span><span>from $180</span></li>
+            <li><span>Keratin Treatment</span><span>from $250</span></li>
+            <li><span>Scalp Ritual</span><span>from $95</span></li>
+          </ul>
+          <a href="#estimator" class="sc-link">Estimate Price <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card reveal-up" data-delay="80">
+          <div class="sc-number">02</div>
+          <div class="sc-icon"><i class="fas fa-spa"></i></div>
+          <h3>Spa & Wellness</h3>
+          <p>Restorative treatments using rare botanicals and time-honoured techniques from around the world.</p>
+          <ul class="sc-list">
+            <li><span>Signature Facial</span><span>from $120</span></li>
+            <li><span>Hot Stone Massage</span><span>from $150</span></li>
+            <li><span>Body Polish & Wrap</span><span>from $130</span></li>
+            <li><span>Aromatherapy</span><span>from $110</span></li>
+          </ul>
+          <a href="#estimator" class="sc-link">Estimate Price <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card reveal-up" data-delay="160">
+          <div class="sc-number">03</div>
+          <div class="sc-icon"><i class="fas fa-hand-sparkles"></i></div>
+          <h3>Nail Artistry</h3>
+          <p>Bespoke nail art and luxurious nail care. Each detail treated as its own work of miniature art.</p>
+          <ul class="sc-list">
+            <li><span>Luxury Manicure</span><span>from $65</span></li>
+            <li><span>Gel Extensions</span><span>from $90</span></li>
+            <li><span>Nail Art Design</span><span>from $80</span></li>
+            <li><span>Paraffin Treatment</span><span>from $45</span></li>
+          </ul>
+          <a href="#estimator" class="sc-link">Estimate Price <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card reveal-up" data-delay="240">
+          <div class="sc-number">04</div>
+          <div class="sc-icon"><i class="fas fa-magic"></i></div>
+          <h3>Makeup Studio</h3>
+          <p>Expert application using only the world's finest luxury brands for any occasion imaginable.</p>
+          <ul class="sc-list">
+            <li><span>Full Glam</span><span>from $120</span></li>
+            <li><span>Natural Day Look</span><span>from $80</span></li>
+            <li><span>Editorial / Event</span><span>from $160</span></li>
+            <li><span>Makeup Masterclass</span><span>from $140</span></li>
+          </ul>
+          <a href="#estimator" class="sc-link">Estimate Price <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card reveal-up" data-delay="320">
+          <div class="sc-number">05</div>
+          <div class="sc-icon"><i class="fas fa-crown"></i></div>
+          <h3>Bridal Suite</h3>
+          <p>Complete wedding day packages designed to make every bride feel like the most beautiful version of herself.</p>
+          <ul class="sc-list">
+            <li><span>Full Bridal Package</span><span>from $650</span></li>
+            <li><span>Trial Session</span><span>from $180</span></li>
+            <li><span>Bridal Party</span><span>from $350/person</span></li>
+            <li><span>Day Coordination</span><span>from $200</span></li>
+          </ul>
+          <a href="#estimator" class="sc-link">Estimate Price <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card service-card--vip reveal-up" data-delay="400">
+          <div class="sc-vip-label">EXCLUSIVE</div>
+          <div class="sc-number">06</div>
+          <div class="sc-icon"><i class="fas fa-gem"></i></div>
+          <h3>VIP Experience</h3>
+          <p>Private suite, champagne, and a full-day transformation by our most elite team. The ultimate indulgence.</p>
+          <ul class="sc-list">
+            <li><span>Half-Day Retreat</span><span>from $450</span></li>
+            <li><span>Full-Day Experience</span><span>from $850</span></li>
+            <li><span>Corporate Wellness</span><span>Custom</span></li>
+            <li><span>Private Events</span><span>Custom</span></li>
+          </ul>
+          <a href="#booking" class="sc-link">Inquire Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PRICE ESTIMATOR
+  ═══════════════════════════════════════ -->
+  <section id="estimator" class="estimator section-pad">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow reveal-up">Instant Quote</div>
+        <h2 class="section-title reveal-up">Build Your<br><em>Experience</em></h2>
+        <p class="section-desc reveal-up">Select services and watch your estimate update live</p>
+      </div>
+      <div class="estimator-grid">
+        <div class="est-services reveal-up">
+          <div class="est-category">
+            <div class="est-cat-label">Hair Services</div>
+            <label class="est-item"><input type="checkbox" data-price="85"  data-name="Signature Cut & Style"><div class="est-item-inner"><span class="ei-name">Signature Cut & Style</span><span class="ei-price">$85</span></div></label>
+            <label class="est-item"><input type="checkbox" data-price="180" data-name="Balayage & Highlights"><div class="est-item-inner"><span class="ei-name">Balayage & Highlights</span><span class="ei-price">$180</span></div></label>
+            <label class="est-item"><input type="checkbox" data-price="250" data-name="Keratin Treatment"><div class="est-item-inner"><span class="ei-name">Keratin Treatment</span><span class="ei-price">$250</span></div></label>
+            <label class="est-item"><input type="checkbox" data-price="95"  data-name="Scalp Ritual"><div class="est-item-inner"><span class="ei-name">Scalp Ritual</span><span class="ei-price">$95</span></div></label>
+          </div>
+          <div class="est-category">
+            <div class="est-cat-label">Spa & Wellness</div>
+            <label class="est-item"><input type="checkbox" data-price="120" data-name="Signature Facial"><div class="est-item-inner"><span class="ei-name">Signature Facial</span><span class="ei-price">$120</span></div></label>
+            <label class="est-item"><input type="checkbox" data-price="150" data-name="Hot Stone Massage"><div class="est-item-inner"><span class="ei-name">Hot Stone Massage</span><span class="ei-price">$150</span></div></label>
+            <label class="est-item"><input type="checkbox" data-price="130" data-name="Body Polish & Wrap"><div class="est-item-inner"><span class="ei-name">Body Polish & Wrap</span><span class="ei-price">$130</span></div></label>
+          </div>
+          <div class="est-category">
+            <div class="est-cat-label">Nail Artistry</div>
+            <label class="est-item"><input type="checkbox" data-price="65" data-name="Luxury Manicure"><div class="est-item-inner"><span class="ei-name">Luxury Manicure</span><span class="ei-price">$65</span></div></label>
+            <label class="est-item"><input type="checkbox" data-price="90" data-name="Gel Extensions"><div class="est-item-inner"><span class="ei-name">Gel Extensions</span><span class="ei-price">$90</span></div></label>
+            <label class="est-item"><input type="checkbox" data-price="80" data-name="Nail Art Design"><div class="est-item-inner"><span class="ei-name">Nail Art Design</span><span class="ei-price">$80</span></div></label>
+          </div>
+          <div class="est-category">
+            <div class="est-cat-label">Makeup Studio</div>
+            <label class="est-item"><input type="checkbox" data-price="120" data-name="Full Glam"><div class="est-item-inner"><span class="ei-name">Full Glam</span><span class="ei-price">$120</span></div></label>
+            <label class="est-item"><input type="checkbox" data-price="80" data-name="Natural Day Look"><div class="est-item-inner"><span class="ei-name">Natural Day Look</span><span class="ei-price">$80</span></div></label>
+          </div>
+        </div>
+        <div class="est-summary reveal-up">
+          <div class="est-card">
+            <div class="est-card-header">Your Estimate</div>
+            <div id="estList" class="est-list">
+              <p class="est-empty-msg">Select services on the left to begin building your experience...</p>
+            </div>
+            <div class="est-divider"></div>
+            <div class="est-total-row">
+              <span>Estimated Total</span>
+              <strong id="estTotal">$0</strong>
+            </div>
+            <div class="est-member-row" id="estMemberRow" style="display:none;">
+              <i class="fas fa-tag"></i>
+              <span>Gold members save <strong id="estSavings">$0</strong></span>
+            </div>
+            <a href="#booking" class="btn-primary est-cta">Book This Experience <i class="fas fa-arrow-right"></i></a>
+            <p class="est-note">* Prices are estimates. Final cost may vary based on hair length & complexity.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       GALLERY — Before/After + Grid
+  ═══════════════════════════════════════ -->
+  <section id="gallery" class="gallery section-pad">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow reveal-up">Portfolio</div>
+        <h2 class="section-title reveal-up">Before &<br><em>After</em></h2>
+        <p class="section-desc reveal-up">Drag the handle to reveal the transformation</p>
+      </div>
+
+      <!-- Before/After Sliders -->
+      <div class="ba-row">
+        <div class="ba-slider reveal-up" data-delay="0">
+          <div class="ba-before">
+            <img src="https://images.unsplash.com/photo-1484932622252-e7ca83a3fb60?w=700&q=85" alt="Before" draggable="false" loading="lazy" />
+            <span class="ba-label">Before</span>
+          </div>
+          <div class="ba-after">
+            <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=700&q=85" alt="After" draggable="false" loading="lazy" />
+            <span class="ba-label ba-label--after">After</span>
+          </div>
+          <div class="ba-handle">
+            <div class="ba-handle-line"></div>
+            <div class="ba-handle-btn"><i class="fas fa-arrows-left-right"></i></div>
+          </div>
+          <div class="ba-caption">Color Transformation</div>
+        </div>
+        <div class="ba-slider reveal-up" data-delay="150">
+          <div class="ba-before">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=700&q=85" alt="Before" draggable="false" loading="lazy" />
+            <span class="ba-label">Before</span>
+          </div>
+          <div class="ba-after">
+            <img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=700&q=85" alt="After" draggable="false" loading="lazy" />
+            <span class="ba-label ba-label--after">After</span>
+          </div>
+          <div class="ba-handle">
+            <div class="ba-handle-line"></div>
+            <div class="ba-handle-btn"><i class="fas fa-arrows-left-right"></i></div>
+          </div>
+          <div class="ba-caption">Style Makeover</div>
+        </div>
+        <div class="ba-slider reveal-up" data-delay="300">
+          <div class="ba-before">
+            <img src="https://images.unsplash.com/photo-1519415943484-9fa1873496d4?w=700&q=85" alt="Before" draggable="false" loading="lazy" />
+            <span class="ba-label">Before</span>
+          </div>
+          <div class="ba-after">
+            <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=700&q=85" alt="After" draggable="false" loading="lazy" />
+            <span class="ba-label ba-label--after">After</span>
+          </div>
+          <div class="ba-handle">
+            <div class="ba-handle-line"></div>
+            <div class="ba-handle-btn"><i class="fas fa-arrows-left-right"></i></div>
+          </div>
+          <div class="ba-caption">Total Transformation</div>
+        </div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="gallery-filters reveal-up">
+        <button class="gf-btn active" data-filter="all">All Work</button>
+        <button class="gf-btn" data-filter="hair">Hair</button>
+        <button class="gf-btn" data-filter="nails">Nails</button>
+        <button class="gf-btn" data-filter="makeup">Makeup</button>
+        <button class="gf-btn" data-filter="spa">Spa</button>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item" data-category="hair">
+          <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=80" alt="Color Transformation" loading="lazy" />
+          <div class="gi-overlay"><span>Color Transformation</span><em>Hair</em></div>
+        </div>
+        <div class="gallery-item" data-category="nails">
+          <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80" alt="Nail Artistry" loading="lazy" />
+          <div class="gi-overlay"><span>Nail Artistry</span><em>Nails</em></div>
+        </div>
+        <div class="gallery-item" data-category="makeup">
+          <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&q=80" alt="Bridal Glam" loading="lazy" />
+          <div class="gi-overlay"><span>Bridal Glam</span><em>Makeup</em></div>
+        </div>
+        <div class="gallery-item" data-category="spa">
+          <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=600&q=80" alt="Signature Facial" loading="lazy" />
+          <div class="gi-overlay"><span>Signature Facial</span><em>Spa</em></div>
+        </div>
+        <div class="gallery-item" data-category="hair">
+          <img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=600&q=80" alt="Balayage Dreams" loading="lazy" />
+          <div class="gi-overlay"><span>Balayage Dreams</span><em>Hair</em></div>
+        </div>
+        <div class="gallery-item" data-category="makeup">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80" alt="Evening Elegance" loading="lazy" />
+          <div class="gi-overlay"><span>Evening Elegance</span><em>Makeup</em></div>
+        </div>
+        <div class="gallery-item" data-category="spa">
+          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80" alt="Hot Stone Ritual" loading="lazy" />
+          <div class="gi-overlay"><span>Hot Stone Ritual</span><em>Spa</em></div>
+        </div>
+        <div class="gallery-item" data-category="hair">
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="Signature Style" loading="lazy" />
+          <div class="gi-overlay"><span>Signature Style</span><em>Hair</em></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-label="Image viewer">
+    <button class="lb-close" id="lbClose" aria-label="Close"><i class="fas fa-times"></i></button>
+    <button class="lb-prev" id="lbPrev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+    <img id="lbImage" src="" alt="" />
+    <button class="lb-next" id="lbNext" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       TEAM
+  ═══════════════════════════════════════ -->
+  <section id="team" class="team section-pad">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow reveal-up">The Artists</div>
+        <h2 class="section-title reveal-up">Meet Our<br><em>Masters</em></h2>
+        <p class="section-desc reveal-up">Hover to discover the person behind the artistry</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card reveal-up" data-delay="0">
+          <div class="tc-img-wrap">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&q=85" alt="Sarah Laurent" loading="lazy" />
+            <div class="tc-overlay">
+              <p class="tc-quote">"Every client is a canvas, every appointment an opportunity to create something extraordinary."</p>
+              <div class="tc-socials">
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="tc-info">
+            <h4>Sarah Laurent</h4>
+            <p class="tc-role">Creative Director & Master Stylist</p>
+            <div class="tc-tags"><span>Color</span><span>Cuts</span><span>Bridal</span></div>
+          </div>
+        </div>
+        <div class="team-card reveal-up" data-delay="80">
+          <div class="tc-img-wrap">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&q=85" alt="Emily Chen" loading="lazy" />
+            <div class="tc-overlay">
+              <p class="tc-quote">"Spa is not a luxury — it's essential. I create transformative healing experiences that restore you."</p>
+              <div class="tc-socials">
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="tc-info">
+            <h4>Emily Chen</h4>
+            <p class="tc-role">Lead Spa Therapist</p>
+            <div class="tc-tags"><span>Facials</span><span>Massage</span><span>Wellness</span></div>
+          </div>
+        </div>
+        <div class="team-card reveal-up" data-delay="160">
+          <div class="tc-img-wrap">
+            <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=500&q=85" alt="Maya Patel" loading="lazy" />
+            <div class="tc-overlay">
+              <p class="tc-quote">"Nails are tiny canvases. I bring precision, creativity, and artistry to every single detail."</p>
+              <div class="tc-socials">
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="tc-info">
+            <h4>Maya Patel</h4>
+            <p class="tc-role">Nail Art Specialist</p>
+            <div class="tc-tags"><span>Nail Art</span><span>Gel</span><span>Extensions</span></div>
+          </div>
+        </div>
+        <div class="team-card reveal-up" data-delay="240">
+          <div class="tc-img-wrap">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=500&q=85" alt="Isabella Rossi" loading="lazy" />
+            <div class="tc-overlay">
+              <p class="tc-quote">"Makeup is confidence made visible. I help every client discover their most radiant self."</p>
+              <div class="tc-socials">
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="tc-info">
+            <h4>Isabella Rossi</h4>
+            <p class="tc-role">Senior Makeup Artist</p>
+            <div class="tc-tags"><span>Bridal</span><span>Editorial</span><span>Glam</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       TESTIMONIALS
+  ═══════════════════════════════════════ -->
+  <section id="testimonials" class="testimonials section-pad">
+    <div class="container">
+      <div class="section-eyebrow reveal-up" style="text-align:center;">What Clients Say</div>
+      <div class="testi-wrapper reveal-up">
+        <div class="testi-track" id="testiTrack">
+          <div class="testi-slide">
+            <div class="testi-quote-mark">"</div>
+            <p class="testi-text">LUMIÈRE doesn't just give you a haircut — they give you an identity. I walked out feeling like an entirely different, more confident version of myself. The experience was worth every penny and more.</p>
+            <div class="testi-author">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=120&q=80" alt="Emma Whitfield" loading="lazy" />
+              <div class="ta-info">
+                <strong>Emma Whitfield</strong>
+                <span>Marketing Director</span>
+                <div class="ta-stars">★★★★★</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-slide">
+            <div class="testi-quote-mark">"</div>
+            <p class="testi-text">The VIP experience was absolutely extraordinary. Private suite, champagne, and a team that truly listened. The most indulgent day I've ever spent on myself. I'll never go anywhere else.</p>
+            <div class="testi-author">
+              <img src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=120&q=80" alt="Sophia Kim" loading="lazy" />
+              <div class="ta-info">
+                <strong>Sophia Kim</strong>
+                <span>Entrepreneur</span>
+                <div class="ta-stars">★★★★★</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-slide">
+            <div class="testi-quote-mark">"</div>
+            <p class="testi-text">I booked LUMIÈRE for my wedding day and it was the best decision I made. The entire bridal party was transformed. Sarah is a true genius — the photos speak for themselves. Absolute perfection.</p>
+            <div class="testi-author">
+              <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=120&q=80" alt="Aisha Okafor" loading="lazy" />
+              <div class="ta-info">
+                <strong>Aisha Okafor</strong>
+                <span>Bride</span>
+                <div class="ta-stars">★★★★★</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-slide">
+            <div class="testi-quote-mark">"</div>
+            <p class="testi-text">The Gold membership has completely transformed my self-care routine. Monthly facials and unlimited blowouts at a fraction of what I'd normally spend. The team knows me by name. That's true luxury.</p>
+            <div class="testi-author">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&q=80" alt="Claire Fontaine" loading="lazy" />
+              <div class="ta-info">
+                <strong>Claire Fontaine</strong>
+                <span>Gold Member · 2 Years</span>
+                <div class="ta-stars">★★★★★</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-controls">
+          <button id="tPrev" class="testi-arrow" aria-label="Previous"><i class="fas fa-arrow-left"></i></button>
+          <div id="tDots" class="testi-dots"></div>
+          <button id="tNext" class="testi-arrow" aria-label="Next"><i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       MEMBERSHIP
+  ═══════════════════════════════════════ -->
+  <section id="membership" class="membership section-pad">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow reveal-up">Exclusive Access</div>
+        <h2 class="section-title reveal-up">LUMIÈRE<br><em>Membership</em></h2>
+        <p class="section-desc reveal-up">Join an exclusive circle who expect — and receive — nothing less than extraordinary</p>
+      </div>
+      <div class="membership-grid">
+        <div class="member-card reveal-up" data-delay="0">
+          <div class="mc-tier">Silver</div>
+          <div class="mc-price"><sup>$</sup>49<sub>/mo</sub></div>
+          <ul class="mc-perks">
+            <li><i class="fas fa-check"></i> 10% off all services</li>
+            <li><i class="fas fa-check"></i> Priority booking</li>
+            <li><i class="fas fa-check"></i> Birthday bonus ($50 credit)</li>
+            <li><i class="fas fa-check"></i> Monthly tips & trends newsletter</li>
+            <li><i class="fas fa-check"></i> Member-only events</li>
+          </ul>
+          <a href="#booking" class="mc-btn">Join Silver</a>
+        </div>
+        <div class="member-card member-card--gold reveal-up" data-delay="120">
+          <div class="mc-badge">Most Popular</div>
+          <div class="mc-tier">Gold</div>
+          <div class="mc-price"><sup>$</sup>129<sub>/mo</sub></div>
+          <ul class="mc-perks">
+            <li><i class="fas fa-check"></i> 20% off all services</li>
+            <li><i class="fas fa-check"></i> 1 free blowout per month</li>
+            <li><i class="fas fa-check"></i> 1 free facial per month</li>
+            <li><i class="fas fa-check"></i> Skip-the-wait booking</li>
+            <li><i class="fas fa-check"></i> Dedicated personal stylist</li>
+            <li><i class="fas fa-check"></i> $100 birthday credit</li>
+            <li><i class="fas fa-check"></i> Early access to new services</li>
+          </ul>
+          <a href="#booking" class="mc-btn mc-btn--gold">Join Gold</a>
+        </div>
+        <div class="member-card reveal-up" data-delay="240">
+          <div class="mc-tier">Platinum</div>
+          <div class="mc-price"><sup>$</sup>299<sub>/mo</sub></div>
+          <ul class="mc-perks">
+            <li><i class="fas fa-check"></i> 30% off all services</li>
+            <li><i class="fas fa-check"></i> Unlimited blowouts</li>
+            <li><i class="fas fa-check"></i> Monthly spa treatment</li>
+            <li><i class="fas fa-check"></i> Private suite access</li>
+            <li><i class="fas fa-check"></i> Personal beauty concierge</li>
+            <li><i class="fas fa-check"></i> $200 birthday credit</li>
+            <li><i class="fas fa-check"></i> Complimentary champagne</li>
+            <li><i class="fas fa-check"></i> VIP event invitations</li>
+          </ul>
+          <a href="#booking" class="mc-btn">Join Platinum</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       BOOKING WIZARD
+  ═══════════════════════════════════════ -->
+  <section id="booking" class="booking section-pad">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow reveal-up">Reserve Your Spot</div>
+        <h2 class="section-title reveal-up">Book Your<br><em>Experience</em></h2>
+      </div>
+      <div class="wizard-wrap reveal-up">
+        <!-- Steps indicator -->
+        <div class="wizard-steps">
+          <div class="ws-step active" data-step="1">
+            <div class="wss-circle">1</div><span>Service</span>
+          </div>
+          <div class="ws-connector"></div>
+          <div class="ws-step" data-step="2">
+            <div class="wss-circle">2</div><span>Date & Time</span>
+          </div>
+          <div class="ws-connector"></div>
+          <div class="ws-step" data-step="3">
+            <div class="wss-circle">3</div><span>Your Details</span>
+          </div>
+          <div class="ws-connector"></div>
+          <div class="ws-step" data-step="4">
+            <div class="wss-circle"><i class="fas fa-check"></i></div><span>Confirmed</span>
+          </div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="wizard-panel active" id="wPanel1">
+          <h3 class="wp-title">Choose Your Service</h3>
+          <div class="wp-services">
+            <label class="wps-opt"><input type="radio" name="wService" value="Hair Artistry"><div class="wps-inner"><i class="fas fa-cut"></i><span>Hair Artistry</span></div></label>
+            <label class="wps-opt"><input type="radio" name="wService" value="Spa & Wellness"><div class="wps-inner"><i class="fas fa-spa"></i><span>Spa & Wellness</span></div></label>
+            <label class="wps-opt"><input type="radio" name="wService" value="Nail Artistry"><div class="wps-inner"><i class="fas fa-hand-sparkles"></i><span>Nail Artistry</span></div></label>
+            <label class="wps-opt"><input type="radio" name="wService" value="Makeup Studio"><div class="wps-inner"><i class="fas fa-magic"></i><span>Makeup Studio</span></div></label>
+            <label class="wps-opt"><input type="radio" name="wService" value="Bridal Suite"><div class="wps-inner"><i class="fas fa-crown"></i><span>Bridal Suite</span></div></label>
+            <label class="wps-opt"><input type="radio" name="wService" value="VIP Experience"><div class="wps-inner"><i class="fas fa-gem"></i><span>VIP Experience</span></div></label>
+          </div>
+          <div class="wp-nav">
+            <button class="btn-primary wNext" data-from="1">Next Step <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="wizard-panel" id="wPanel2">
+          <h3 class="wp-title">Choose Date & Time</h3>
+          <div class="wp-row">
+            <div class="wp-field">
+              <label>Preferred Date</label>
+              <input type="date" id="wDate" class="wp-input" />
+            </div>
+            <div class="wp-field">
+              <label>Preferred Stylist</label>
+              <select id="wStylist" class="wp-input">
+                <option value="">No Preference</option>
+                <option>Sarah Laurent</option>
+                <option>Emily Chen</option>
+                <option>Maya Patel</option>
+                <option>Isabella Rossi</option>
+              </select>
+            </div>
+          </div>
+          <div class="wp-field" style="margin-top:1.5rem;">
+            <label>Select Time Slot</label>
+            <div class="time-slots">
+              <button class="ts-slot" data-time="9:00 AM">9:00 AM</button>
+              <button class="ts-slot" data-time="10:00 AM">10:00 AM</button>
+              <button class="ts-slot ts-taken" disabled title="Booked">11:00 AM</button>
+              <button class="ts-slot" data-time="12:00 PM">12:00 PM</button>
+              <button class="ts-slot ts-taken" disabled title="Booked">1:00 PM</button>
+              <button class="ts-slot" data-time="2:00 PM">2:00 PM</button>
+              <button class="ts-slot" data-time="3:00 PM">3:00 PM</button>
+              <button class="ts-slot ts-taken" disabled title="Booked">4:00 PM</button>
+              <button class="ts-slot" data-time="5:00 PM">5:00 PM</button>
+              <button class="ts-slot" data-time="6:00 PM">6:00 PM</button>
+            </div>
+            <p class="ts-legend"><span class="ts-legend-dot taken"></span> Booked &nbsp;&nbsp; <span class="ts-legend-dot avail"></span> Available</p>
+          </div>
+          <div class="wp-nav">
+            <button class="btn-ghost wPrev" data-from="2"><i class="fas fa-arrow-left"></i> Back</button>
+            <button class="btn-primary wNext" data-from="2">Next Step <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="wizard-panel" id="wPanel3">
+          <h3 class="wp-title">Your Details</h3>
+          <div class="wp-row">
+            <div class="wp-field">
+              <label>First Name <span class="req">*</span></label>
+              <input type="text" id="wFirst" placeholder="Jane" class="wp-input" />
+            </div>
+            <div class="wp-field">
+              <label>Last Name <span class="req">*</span></label>
+              <input type="text" id="wLast" placeholder="Doe" class="wp-input" />
+            </div>
+          </div>
+          <div class="wp-row">
+            <div class="wp-field">
+              <label>Email Address <span class="req">*</span></label>
+              <input type="email" id="wEmail" placeholder="jane@example.com" class="wp-input" />
+            </div>
+            <div class="wp-field">
+              <label>Phone Number</label>
+              <input type="tel" id="wPhone" placeholder="+1 (234) 567-890" class="wp-input" />
+            </div>
+          </div>
+          <div class="wp-field">
+            <label>Special Requests or Notes</label>
+            <textarea id="wNotes" placeholder="Any allergies, preferences, or special requests..." class="wp-input" rows="3"></textarea>
+          </div>
+          <label class="wp-check">
+            <input type="checkbox" id="wNewsletter" />
+            <span>Keep me updated with exclusive offers & beauty tips</span>
+          </label>
+          <div class="wp-nav">
+            <button class="btn-ghost wPrev" data-from="3"><i class="fas fa-arrow-left"></i> Back</button>
+            <button class="btn-primary" id="wSubmit">Confirm Booking <i class="fas fa-check"></i></button>
+          </div>
+        </div>
+
+        <!-- Step 4: Success -->
+        <div class="wizard-panel" id="wPanel4">
+          <div class="booking-success">
+            <div class="bsuc-icon"><i class="fas fa-check"></i></div>
+            <h3>Booking Confirmed!</h3>
+            <p>A confirmation has been sent to your email. We can't wait to see you at LUMIÈRE.</p>
+            <div id="bSummary" class="bsuc-summary"></div>
+            <div class="bsuc-actions">
+              <button class="btn-ghost" onclick="location.reload()">Book Another</button>
+              <a href="#" class="btn-primary" onclick="return false;">Add to Calendar <i class="fas fa-calendar"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       CONTACT
+  ═══════════════════════════════════════ -->
+  <section id="contact" class="contact section-pad">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info reveal-up">
+          <div class="section-eyebrow">Find Us</div>
+          <h2 class="section-title">Visit<br><em>LUMIÈRE</em></h2>
+          <div class="contact-items">
+            <div class="ci-item">
+              <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div><strong>Address</strong><p>123 Elegance Avenue<br>Beauty District, NY 10001</p></div>
+            </div>
+            <div class="ci-item">
+              <div class="ci-icon"><i class="fas fa-phone"></i></div>
+              <div><strong>Phone</strong><p><a href="tel:+12345678900">+1 (234) 567-890</a></p></div>
+            </div>
+            <div class="ci-item">
+              <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+              <div><strong>Email</strong><p><a href="mailto:hello@lumieresalon.com">hello@lumieresalon.com</a></p></div>
+            </div>
+            <div class="ci-item">
+              <div class="ci-icon"><i class="fas fa-clock"></i></div>
+              <div><strong>Hours</strong><p>Mon–Sat: 9:00 AM – 8:00 PM<br>Sunday: 10:00 AM – 6:00 PM</p></div>
+            </div>
+          </div>
+          <div class="contact-socials">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+          </div>
+        </div>
+        <div class="contact-map reveal-up">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.1422927113755!2d-73.98731684922667!3d40.75016177932609!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259af15a71635%3A0x56a5a2e0a1e5590!2sTimes+Square!5e0!3m2!1sen!2sus!4v1234567890123"
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" title="LUMIÈRE Location"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">LUMIÈRE</div>
+          <p>Where luxury meets beauty.<br>Experience the extraordinary.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <a href="#services">Hair Artistry</a>
+          <a href="#services">Spa & Wellness</a>
+          <a href="#services">Nail Artistry</a>
+          <a href="#services">Bridal Suite</a>
+          <a href="#services">VIP Experience</a>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <a href="#about">About Us</a>
+          <a href="#team">Our Team</a>
+          <a href="#membership">Membership</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col footer-newsletter">
+          <h5>Newsletter</h5>
+          <p>Exclusive offers, beauty tips & member events.</p>
+          <form id="footerNewsletter" class="fn-form">
+            <input type="email" placeholder="Your email address" class="fn-input" required />
+            <button type="submit" class="fn-btn"><i class="fas fa-paper-plane"></i></button>
+          </form>
+          <div id="fnSuccess" class="fn-success" style="display:none;">✓ Welcome to LUMIÈRE!</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 LUMIÈRE Salon & Spa. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══ AI CHAT WIDGET ═══ -->
+  <div id="chatWidget" class="chat-widget">
+    <div id="chatBox" class="chat-box" style="display:none;" role="dialog" aria-label="LUMIÈRE Concierge Chat">
+      <div class="chat-header">
+        <div class="ch-avatar"><i class="fas fa-spa"></i></div>
+        <div class="ch-info">
+          <strong>LUMIÈRE Concierge</strong>
+          <span class="ch-status"><span class="ch-dot"></span> Online Now</span>
+        </div>
+        <button class="ch-close" id="chatClose" aria-label="Close chat"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="cm-msg cm-bot">
+          <p>Welcome to LUMIÈRE ✨ I'm your personal beauty concierge. How can I help you today?</p>
+        </div>
+        <div class="cm-quick-replies" id="chatQuick">
+          <button class="cqr" data-msg="What services do you offer?">Services</button>
+          <button class="cqr" data-msg="How much does a haircut cost?">Pricing</button>
+          <button class="cqr" data-msg="How do I book an appointment?">Book Now</button>
+          <button class="cqr" data-msg="Tell me about membership plans">Membership</button>
+        </div>
+      </div>
+      <form class="chat-input-form" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Ask anything..." class="chat-input" autocomplete="off" />
+        <button type="submit" class="chat-send" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
+      </form>
+    </div>
+    <button id="chatToggle" class="chat-toggle" aria-label="Open chat">
+      <i class="fas fa-comments chat-icon-open"></i>
+      <i class="fas fa-times chat-icon-close" style="display:none;"></i>
+      <span class="chat-notif" id="chatNotif">1</span>
+    </button>
+  </div>
+
+  <!-- ═══ BACK TO TOP ═══ -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
