@@ -1696,6 +1696,32 @@ textarea.wp-input { resize: vertical; }
 }
 .contact-map iframe { filter: grayscale(100%) brightness(0.6) sepia(30%) hue-rotate(15deg); }
 
+.contact-form-wrap { }
+.contact-form-wrap h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 1.5rem;
+}
+.cf-form { display: flex; flex-direction: column; gap: 1rem; }
+.cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 500px) { .cf-row { grid-template-columns: 1fr; } }
+.cf-field { }
+.cf-field input, .cf-field textarea {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  color: var(--cream);
+  padding: 0.85rem 1rem;
+  font-size: 0.85rem;
+  border-radius: 2px;
+  transition: border-color 0.3s;
+}
+.cf-field input:focus, .cf-field textarea:focus { border-color: var(--gold); }
+.cf-field input::placeholder, .cf-field textarea::placeholder { color: var(--text-muted); }
+.cf-field textarea { resize: vertical; min-height: 100px; }
+
 /* ================================================
    FOOTER
    ================================================ */
@@ -1960,6 +1986,71 @@ textarea.wp-input { resize: vertical; }
 }
 .back-to-top.visible { opacity: 1; transform: translateY(0); pointer-events: all; }
 .back-to-top:hover { color: var(--gold); border-color: var(--gold); }
+
+/* ================================================
+   FAQ
+   ================================================ */
+.faq {
+  background:
+    radial-gradient(circle at top left, rgba(214, 179, 92, 0.12), transparent 36%),
+    linear-gradient(180deg, rgba(10, 10, 10, 0.96), rgba(17, 17, 17, 0.98));
+}
+
+.faq-list {
+  max-width: 920px;
+  margin: 2.5rem auto 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.28);
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: none;
+  position: relative;
+  padding: 1.35rem 4.25rem 1.35rem 1.4rem;
+  color: var(--cream);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: '+';
+  position: absolute;
+  right: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(214, 179, 92, 0.14);
+  color: var(--gold);
+  border: 1px solid rgba(214, 179, 92, 0.24);
+}
+
+.faq-item[open] summary::after {
+  content: '-';
+}
+
+.faq-item p {
+  margin: 0;
+  padding: 0 1.4rem 1.35rem;
+  color: var(--text);
+  line-height: 1.8;
+}
 
 /* ================================================
    RESPONSIVE

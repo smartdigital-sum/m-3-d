@@ -4,6 +4,24 @@
 
 'use strict';
 
+function getContactValue(raw, type) {
+  const value = String(raw || '');
+  if (type === 'phone') {
+    return value.replace(/^tel:/i, '').replace(/^https?:\/\/wa\.me\//i, '').replace(/\D/g, '');
+  }
+  if (type === 'email') {
+    return value.replace(/^mailto:/i, '').trim();
+  }
+  return value.trim();
+}
+
+function openWhatsAppDraft(rawPhone, lines) {
+  const phone = getContactValue(rawPhone, 'phone');
+  if (!phone) return;
+  const text = encodeURIComponent(lines.filter(Boolean).join('\n'));
+  window.open(`https://wa.me/${phone}?text=${text}`, '_blank', 'noopener');
+}
+
 /* ── DOM READY ── */
 document.addEventListener('DOMContentLoaded', () => {
   initLoader();
@@ -20,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTestimonials();
   initPriceEstimator();
   initBookingWizard();
+  initContactForm();
   initChat();
   initBackToTop();
   initMagneticButtons();
@@ -577,8 +596,27 @@ function initBookingWizard() {
         <strong>Time:</strong> ${state.time}<br>
         ${state.stylist ? `<strong>Stylist:</strong> ${state.stylist}<br>` : ''}
         <strong>Name:</strong> ${first} ${last}<br>
-        <strong>Email:</strong> ${email}
+        <strong>Email:</strong> ${email}<br>
+        <span style="display:block;margin-top:0.75rem;color:var(--text-muted)">A WhatsApp booking draft has been opened with these details. Send it to complete your request.</span>
       `;
+
+      openWhatsAppDraft(
+        document.querySelector('.nav-phone')?.getAttribute('href'),
+        [
+          'Hello LUMIÈRE Concierge,',
+          '',
+          'I would like to request a premium booking.',
+          `Service: ${state.service}`,
+          `Preferred Date: ${dateStr}`,
+          `Preferred Time: ${state.time}`,
+          state.stylist ? `Preferred Stylist: ${state.stylist}` : '',
+          `Name: ${first} ${last}`,
+          `Email: ${email}`,
+          document.getElementById('wPhone')?.value.trim() ? `Phone: ${document.getElementById('wPhone').value.trim()}` : '',
+          document.getElementById('wNotes')?.value.trim() ? `Special Requests: ${document.getElementById('wNotes').value.trim()}` : '',
+          document.getElementById('wNewsletter')?.checked ? 'Newsletter: Yes' : 'Newsletter: No'
+        ]
+      );
 
       goToStep(4);
     });
@@ -615,6 +653,43 @@ function initBookingWizard() {
     const today = new Date().toISOString().split('T')[0];
     dateInput.min = today;
   }
+}
+
+/* ================================================
+   CONTACT FORM - WhatsApp Integration
+   ================================================ */
+function initContactForm() {
+  const form = document.getElementById('contactForm');
+  if (!form) return;
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('cfName').value.trim();
+    const email = document.getElementById('cfEmail').value.trim();
+    const phone = document.getElementById('cfPhone').value.trim();
+    const message = document.getElementById('cfMessage').value.trim();
+
+    if (!name || !email || !message) {
+      showToast('Please fill in required fields');
+      return;
+    }
+
+    openWhatsAppDraft(
+      document.querySelector('.nav-phone')?.getAttribute('href'),
+      [
+        'Hello LUMIÈRE Concierge,',
+        '',
+        'I would like to send an inquiry:',
+        `Name: ${name}`,
+        `Email: ${email}`,
+        phone ? `Phone: ${phone}` : '',
+        `Message: ${message}`
+      ]
+    );
+
+    form.reset();
+    showToast('WhatsApp opened with your message!');
+  });
 }
 
 /* ================================================
@@ -835,7 +910,7 @@ function initMagneticButtons() {
 }
 
 /* ================================================
-   FOOTER NEWSLETTER
+   FOOTER NEWSLETTER - WhatsApp Integration
    ================================================ */
 function initFooterNewsletter() {
   const form    = document.getElementById('footerNewsletter');
@@ -845,15 +920,22 @@ function initFooterNewsletter() {
   form.addEventListener('submit', e => {
     e.preventDefault();
     const input = form.querySelector('.fn-input');
-    if (!input.value.trim()) return;
-    form.style.display = 'none';
+    const email = input.value.trim();
+    if (!email) return;
+    
+    openWhatsAppDraft(
+      document.querySelector('.nav-phone')?.getAttribute('href'),
+      [
+        'Hello LUMIÈRE,',
+        '',
+        'I would like to subscribe to the newsletter:',
+        `Email: ${email}`
+      ]
+    );
+
+    input.value = '';
     success.style.display = 'block';
-    // Reset after 4 seconds
-    setTimeout(() => {
-      form.style.display = 'flex';
-      success.style.display = 'none';
-      input.value = '';
-    }, 4000);
+    setTimeout(() => { success.style.display = 'none'; }, 4000);
   });
 }
 

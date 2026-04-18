@@ -17,6 +17,42 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
   <link rel="stylesheet" href="styles.css" />
+
+  <!-- Local Business Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "LUMIÈRE Salon & Spa",
+    "image": "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&q=80",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "123 Elegance Avenue",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10001",
+      "addressCountry": "US"
+    },
+    "telephone": "+1-234-567-8900",
+    "email": "hello@lumieresalon.com",
+    "url": "https://lumieresalon.com",
+    "priceRange": "$$$",
+    "openingHoursSpecification": [
+      {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "20:00"},
+      {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "18:00"}
+    ],
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "40.750162",
+      "longitude": "-73.987317"
+    },
+    "sameAs": [
+      "https://instagram.com/lumieresalon",
+      "https://facebook.com/lumieresalon",
+      "https://tiktok.com/@lumieresalon"
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -709,6 +745,33 @@
   </section>
 
   <!-- ═══════════════════════════════════════
+       FAQ
+  ═══════════════════════════════════════ -->
+  <section class="faq section-pad">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow reveal-up">Plan Your Visit</div>
+        <h2 class="section-title reveal-up">Frequently Asked<br><em>Questions</em></h2>
+        <p class="section-desc reveal-up">Luxury experiences feel smoother when expectations are clear from the start.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item reveal-up" data-delay="0">
+          <summary>How should I prepare for a premium service or VIP booking?</summary>
+          <p>For color, bridal, or VIP appointments, arrive a few minutes early and share any inspiration photos, skin sensitivities, timing needs, or previous treatments in advance so the team can personalize the experience.</p>
+        </details>
+        <details class="faq-item reveal-up" data-delay="120">
+          <summary>Can I reserve multiple services in one visit?</summary>
+          <p>Yes. The booking wizard is designed to start the conversation, and the concierge team can bundle services like hair, nails, spa, and bridal prep into a single tailored schedule.</p>
+        </details>
+        <details class="faq-item reveal-up" data-delay="240">
+          <summary>What happens after I submit the booking wizard?</summary>
+          <p>Your request is reviewed, the preferred slot is checked, and a confirmation follow-up is sent with the service summary. Premium bookings can also be refined by phone or email before final confirmation.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
        BOOKING WIZARD
   ═══════════════════════════════════════ -->
   <section id="booking" class="booking section-pad">
@@ -881,6 +944,26 @@
             <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
             <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
           </div>
+        </div>
+        <div class="contact-form-wrap reveal-up">
+          <h3>Send Us a Message</h3>
+          <form id="contactForm" class="cf-form">
+            <div class="cf-row">
+              <div class="cf-field">
+                <input type="text" id="cfName" placeholder="Your Name" required />
+              </div>
+              <div class="cf-field">
+                <input type="email" id="cfEmail" placeholder="Email Address" required />
+              </div>
+            </div>
+            <div class="cf-field">
+              <input type="tel" id="cfPhone" placeholder="Phone Number" />
+            </div>
+            <div class="cf-field">
+              <textarea id="cfMessage" placeholder="Your Message" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Send Message <i class="fas fa-paper-plane"></i></button>
+          </form>
         </div>
         <div class="contact-map reveal-up">
           <iframe
